@@ -2,76 +2,100 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-  <meta name="theme-color" content="#C0392B">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf3">
   <meta name="description" content="牛・豚・鶏・牛ホルモン・その他の肉の部位を、位置・食感・調理法・別名・栄養でわかりやすく調べられる図鑑アプリ。">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>肉の部位図鑑</title>
   <meta name="apple-mobile-web-app-title" content="肉の部位図鑑">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261017-illustrations2">
+  <link rel="stylesheet" href="css/style.css?v=20261229">
 </head>
 <body>
-
-  <header class="app-header">
-    <div class="app-title">
-      <svg class="ic logo-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13C5 8 9 5 14 5c5 0 6.5 4 6 8-1 4-5 6-8 6-5 0-7-2-7-6Z"/><circle cx="10.5" cy="13" r="2.2"/></svg>
-      <span>肉の部位図鑑 <small>牛・豚・鶏・牛ホルモン・その他</small></span>
-    </div>
-
-    <div class="search-wrap">
-      <svg class="ic search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-      <input type="search" id="search" placeholder="部位名・別名・英語名・料理で検索" autocomplete="off" aria-label="部位を検索">
-    </div>
-
-    <div class="mode-bar" role="tablist" aria-label="表示モード">
-      <button class="mode-btn active" data-mode="home" role="tab">
-        <span class="m-top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>家庭</span>
-        <span class="m-sub">調理法重視</span>
-      </button>
-      <button class="mode-btn" data-mode="yakiniku" role="tab">
-        <span class="m-top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.5 3-1.5 4.2-1.5 7A1.8 1.8 0 0012 11c0-2 1.5-2.4 1-4 2 1.8 3 3.6 3 6a4 4 0 11-8 0c0-3.2 2.5-4.6 4-10Z"/></svg>焼肉</span>
-        <span class="m-sub">呼び名を確認</span>
-      </button>
-      <button class="mode-btn" data-mode="nutrition" role="tab">
-        <span class="m-top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="8" x2="4" y2="16"/><line x1="7" y1="6" x2="7" y2="18"/><line x1="17" y1="6" x2="17" y2="18"/><line x1="20" y1="8" x2="20" y2="16"/><line x1="7" y1="12" x2="17" y2="12"/></svg>栄養</span>
-        <span class="m-sub">成分値と条件</span>
-      </button>
+  <header>
+    <div class="wrap mast">
+      <a href="./index.html" class="brand" aria-label="肉の部位図鑑 トップ">
+        <svg width="42" height="38" viewBox="0 0 52 44" fill="none" aria-hidden="true">
+          <path fill="#b02d20" d="M3 24C4 12 26 1 38 4c12 3 14 17 9 25-4 7-12 5-19 9C15 46 1 39 3 24Z"/>
+          <g stroke="#fffbf5" stroke-width="2.1" stroke-linecap="round">
+            <path d="M3 26c1 9 12 13 22 7 9-6 21-3 23-16M11 18c6-6 19-12 26-10 6 2 8 11 2 14-4 2-10 2-16 6-12 7-21-2-12-10Z"/>
+            <ellipse cx="16" cy="23" rx="3.2" ry="2.6"/><path d="m25 12 4 4m2-6 5 5"/>
+          </g>
+        </svg>肉の部位図鑑
+      </a>
+      <nav aria-label="メインメニュー">
+        <button data-mode="home"><i data-icon="book"></i>部位図鑑</button>
+        <button data-mode="yakiniku"><i data-icon="fire"></i>焼肉<span>ガイド</span></button>
+        <button data-mode="nutrition"><i data-icon="chart"></i>栄養<span>一覧</span></button>
+        <button data-mode="saved"><i data-icon="save"></i>お気に入り</button>
+        <button id="compare"><i data-icon="compare"></i>比較<span>する</span></button>
+      </nav>
+      <button class="mobile-search" aria-label="検索へ移動" id="jump"><i data-icon="search"></i></button>
     </div>
   </header>
-
-  <nav class="cat-bar" id="catBar" aria-label="肉の種類"></nav>
-
-  <div class="count-line"><span id="count"></span> を表示中</div>
-
-  <main class="grid" id="grid"></main>
-
-  <div class="foot">
+  <main>
+    <section class="hero">
+      <div class="wrap intro">
+        <img src="image/board.webp" width="1200" height="500" alt="" class="board">
+        <div class="finding">
+          <h1>今日は、どのお肉？</h1>
+          <form role="search" id="find">
+            <i data-icon="search"></i>
+            <input type="search" id="search" placeholder="部位名・別名・料理名で検索" autocomplete="off" aria-label="部位名・別名・英語名・料理名で検索" enterkeyhint="search">
+            <button type="button" id="clear" aria-label="検索語を消す" hidden><i data-icon="close"></i></button>
+            <button class="primary">検索</button>
+          </form>
+          <div id="examples" aria-label="検索例"></div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div id="cats" role="group" aria-label="肉の種類"></div>
+      <section id="results" aria-labelledby="heading">
+        <div class="tools">
+          <h2 id="heading"></h2>
+          <span id="count" role="status"></span>
+          <label class="sorting"><i data-icon="sort"></i><span id="sortTitle"></span><i data-icon="down"></i>
+            <select id="sort" aria-label="並び順">
+              <option value="default">標準順</option><option value="kana">五十音順</option>
+              <option value="protein">たんぱく質が多い順</option><option value="fat">脂質が少ない順</option>
+              <option value="kcal">カロリーが低い順</option>
+            </select>
+          </label>
+          <div class="switch" role="group" aria-label="表示形式">
+            <button data-view="grid" aria-label="カード表示"><i data-icon="grid"></i></button>
+            <button data-view="list" aria-label="リスト表示"><i data-icon="list"></i></button>
+          </div>
+        </div>
+        <div id="conditions"></div>
+        <div id="grid"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><details id="guide"><summary>この図鑑について・情報の見方</summary>
+    <p>肉のイラストは切り方の一例です。AIで作成したイメージで、実際の形や色、脂の入り方には個体差があります。</p>
     <p><b>情報の見方：</b>図は位置の目安を示す模式図です。内部の部位など、正確に描き分けられない丸印は省略しています。呼び名や海外のカット区分は地域・店により異なります。</p>
     <p><b>栄養値：</b>文部科学省 食品成分データベースの可食部100gの値です。肉種、脂身・皮の有無、生・ゆでなど、各項目の<b>収載条件</b>を確認してください。条件が違う値は単純に比較できません。近い区分やまとめた区分の値を使う場合は「代表値」と明示しています。根拠を確認できない数値は掲載していません。</p>
     <p><b>調理：</b>生や加熱不足の肉・内臓には食中毒のリスクがあります。加熱用の肉は中心まで十分に加熱してください。<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000049964.html" target="_blank" rel="noopener noreferrer">厚生労働省の案内</a></p>
     <p>最終照合：2026年10月17日。各項目の詳細に、確認に用いた資料と食品番号へのリンクを掲載しています。</p>
-  </div>
+  </details></footer>
 
-  <!-- 詳細シート -->
-  <div class="sheet-overlay" id="sheetOverlay" aria-hidden="true">
-    <div class="sheet" role="dialog" aria-modal="true">
-      <div class="sheet-grip"></div>
-      <div class="sheet-head" id="sheetHead"></div>
-      <div class="sheet-body" id="sheetBody"></div>
+  <button id="up" aria-label="ページ上部に戻る" hidden><i data-icon="up"></i></button>
+  <dialog id="sheet" aria-labelledby="dialogTitle">
+    <div class="bar">
+      <span id="dialogTitle"></span>
+      <button id="close" aria-label="閉じる" autofocus><i data-icon="close"></i></button>
     </div>
-  </div>
-
-  <script src="js/nutrition.js?v=20261017-illustrations2"></script>
-  <script src="js/data.js?v=20261017-illustrations2"></script>
-  <script src="js/visuals.js?v=20261017-illustrations2"></script>
-  <script src="js/app.js?v=20261017-illustrations2"></script>
+    <div id="sheetBody"></div>
+  </dialog>
+  <div role="status" id="message"></div>
+  <script src="js/nutrition.js?v=20261229"></script>
+  <script src="js/data.js?v=20261229"></script>
+  <script src="js/visuals.js?v=20261229"></script>
+  <script src="js/app.js?v=20261229"></script>
 </body>
 </html>
